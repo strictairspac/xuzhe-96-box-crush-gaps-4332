@@ -22,6 +22,13 @@ function choose(id: string) {
 <template>
   <main>
     <SectionHead :title="meta.modules[3]" hint="检查输入快照和演算结论，签发并导出交接凭证。" />
+    <section class="panel batch-entry" data-testid="handoff-packing-entry">
+      <div>
+        <h2>15:30 垫片批次交接单</h2>
+        <p>四只周转盒的每盒每轴垫片、平动余隙、压缩量，以及锁定待签盒、库存扣减、作废重算与失败重试幂等，已在「垫片交接」页办理。</p>
+      </div>
+      <RouterLink class="app-link" to="/packing">打开垫片复核交接 →</RouterLink>
+    </section>
     <div v-if="run" class="work-grid">
       <div class="result-stack">
         <section class="panel"><h2>演算历史</h2><div class="run-list">

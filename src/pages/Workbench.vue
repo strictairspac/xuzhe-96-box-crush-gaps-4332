@@ -2,18 +2,28 @@
 import { computed, ref } from 'vue'
 import { meta } from '../core/workspace'
 import { controls, scenarios } from '../domain/controls'
+import { recommendLock, solvePlan } from '../domain/packing'
 import { useWorkspace, workspace } from '../store'
+import { usePacking } from '../packing-store'
 import FieldInput from '../components/FieldInput.vue'
 import ResultPanel from '../components/ResultPanel.vue'
 import ScenarioPicker from '../components/ScenarioPicker.vue'
 import SectionHead from '../components/SectionHead.vue'
+import PackingReviewTable from '../components/PackingReviewTable.vue'
 
 const app = useWorkspace()
+const packing = usePacking()
 const scenarioIndex = ref(0)
 const values = ref({ ...scenarios[0].values })
 const excluded = ref<string[]>([])
 const error = ref('')
 const run = computed(() => app.state.runs[0])
+/** 15:30 垫片批次：按库房定额库存与当前规则给出的建议锁定方案（默认两只孤本 B+C） */
+const batchPlan = computed(() => {
+  const policy = packing.state.policy
+  const ids = recommendLock(policy)
+  return solvePlan(ids, policy)
+})
 function choose(index: number) {
   scenarioIndex.value = index
   values.value = { ...scenarios[index].values }
@@ -50,5 +60,16 @@ function submit() {
       <ResultPanel v-if="run" :result="run.result" />
       <section v-else class="panel"><h2>等待演算</h2><p>{{ meta.method }}</p></section>
     </div>
+
+    <section class="panel batch-review" data-testid="workbench-batch-review">
+      <div class="actions batch-review-head">
+        <div>
+          <h2>15:30 装箱台批次 · 垫片配给复核</h2>
+          <p>按「孤本每面两层、普通盒每面一层」列每盒每轴垫片、平动余隙与压缩量；当前为库存 2mm×{{ packing.state.policy.stock[2] }} / 4mm×{{ packing.state.policy.stock[4] }}、平动限 {{ packing.state.policy.travelMax }}mm、孤本压缩限 {{ Math.round(packing.state.policy.rareCrushRate * 100) }}% 下的建议方案（优先两只孤本）。</p>
+        </div>
+        <RouterLink class="app-link" to="/packing" data-testid="goto-packing">锁定并生成交接单 →</RouterLink>
+      </div>
+      <PackingReviewTable :plan="batchPlan" dense />
+    </section>
   </main>
 </template>

@@ -4,6 +4,7 @@ import Records from './pages/Records.vue'
 import Workbench from './pages/Workbench.vue'
 import Compare from './pages/Compare.vue'
 import Handoff from './pages/Handoff.vue'
+import Packing from './pages/Packing.vue'
 import { routes } from './core/workspace'
 
 export default createRouter({
@@ -14,6 +15,7 @@ export default createRouter({
     { path: routes[2], component: Workbench },
     { path: routes[3], component: Handoff },
     { path: routes[4], component: Compare },
+    { path: '/packing', component: Packing },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

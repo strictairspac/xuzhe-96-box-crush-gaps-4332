@@ -1,0 +1,262 @@
+{
+  "document": "夹函书室·15:30 装箱台垫片交接单",
+  "brand": "夹函书室",
+  "batch": {
+    "id": "20261208-1530",
+    "label": "2026-12-08 15:30 装箱台取盒批次",
+    "plannedAt": "2026-12-08T15:30:00+08:00",
+    "window": "三点半装箱台"
+  },
+  "code": "JJ-1208-1530-001",
+  "status": "signed",
+  "createdAt": "2026-12-08T04:40:25.577Z",
+  "signedAt": "2026-12-08T04:40:25.577Z",
+  "signerRole": "reviewer",
+  "note": "15:30 装箱台取 B 线装图录盒、C 函套样册盒两只怕压孤本；按交接单明细领用 2mm×20、4mm×4，三轴平动均不超过 4mm，孤本压缩量为 0。装箱前现场试合。",
+  "revision": 1,
+  "policy": {
+    "revision": 1,
+    "stock": {
+      "2": 20,
+      "4": 8
+    },
+    "travelMax": 4,
+    "rareCrushRate": 0.1,
+    "updatedAt": "2026-12-08T15:30:00+08:00"
+  },
+  "currentPolicyRevision": 1,
+  "stale": false,
+  "decision": {
+    "lockedBoxIds": [
+      "B",
+      "C"
+    ],
+    "rareBoxes": [
+      "B",
+      "C"
+    ],
+    "ordinaryBoxes": [],
+    "priority": "两只怕压孤本尽量都交；在库存与规则硬约束下取可行且优先孤本的盒组",
+    "objective": "字典序：4mm 片数最少 → 压缩合计最小 → 原厚合计最小 → 轴序确定性"
+  },
+  "inventory": {
+    "declaredStock": {
+      "2": 20,
+      "4": 8
+    },
+    "ledger": [
+      {
+        "key": "deduct:3431bbe0-e278-4920-aac9-91f17c11e395",
+        "orderId": "3431bbe0-e278-4920-aac9-91f17c11e395",
+        "at": "2026-12-08T04:40:25.577Z",
+        "kind": "deduct",
+        "qty2": -20,
+        "qty4": -4,
+        "note": "签发 JJ-1208-1530-001，按交接单领用 2mm×20、4mm×4"
+      }
+    ]
+  },
+  "requisition": {
+    "n2": 20,
+    "n4": 4,
+    "pieces": 24,
+    "deducted": {
+      "n2": 20,
+      "n4": 4,
+      "at": "2026-12-08T04:40:25.577Z",
+      "key": "deduct:3431bbe0-e278-4920-aac9-91f17c11e395"
+    }
+  },
+  "compliance": {
+    "allAxesTravelWithinLimit": true,
+    "allRareCrushWithinTenPercent": true,
+    "stockRespected": true,
+    "rows": [
+      {
+        "boxId": "B",
+        "boxName": "线装图录周转盒",
+        "book": "线装图录",
+        "cls": "rare",
+        "axis": "长",
+        "inside": 364,
+        "load": 352,
+        "gap": 12,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          2,
+          2
+        ],
+        "shimThickness": 8,
+        "clearance": 4,
+        "travel": 4,
+        "crush": 0,
+        "crushBudget": 0.8,
+        "compliant": true
+      },
+      {
+        "boxId": "B",
+        "boxName": "线装图录周转盒",
+        "book": "线装图录",
+        "cls": "rare",
+        "axis": "宽",
+        "inside": 265,
+        "load": 249,
+        "gap": 16,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          4,
+          4
+        ],
+        "shimThickness": 12,
+        "clearance": 4,
+        "travel": 4,
+        "crush": 0,
+        "crushBudget": 1.2,
+        "compliant": true
+      },
+      {
+        "boxId": "B",
+        "boxName": "线装图录周转盒",
+        "book": "线装图录",
+        "cls": "rare",
+        "axis": "高",
+        "inside": 72,
+        "load": 60,
+        "gap": 12,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          2,
+          2
+        ],
+        "shimThickness": 8,
+        "clearance": 4,
+        "travel": 4,
+        "crush": 0,
+        "crushBudget": 0.8,
+        "compliant": true
+      },
+      {
+        "boxId": "C",
+        "boxName": "函套样册周转盒",
+        "book": "函套样册",
+        "cls": "rare",
+        "axis": "长",
+        "inside": 386,
+        "load": 378,
+        "gap": 8,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          2,
+          2
+        ],
+        "shimThickness": 8,
+        "clearance": 0,
+        "travel": 0,
+        "crush": 0,
+        "crushBudget": 0.8,
+        "compliant": true
+      },
+      {
+        "boxId": "C",
+        "boxName": "函套样册周转盒",
+        "book": "函套样册",
+        "cls": "rare",
+        "axis": "宽",
+        "inside": 286,
+        "load": 275,
+        "gap": 11,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          2,
+          2
+        ],
+        "shimThickness": 8,
+        "clearance": 3,
+        "travel": 3,
+        "crush": 0,
+        "crushBudget": 0.8,
+        "compliant": true
+      },
+      {
+        "boxId": "C",
+        "boxName": "函套样册周转盒",
+        "book": "函套样册",
+        "cls": "rare",
+        "axis": "高",
+        "inside": 91,
+        "load": 78,
+        "gap": 13,
+        "layersPerFace": 2,
+        "nearFace": [
+          2,
+          2
+        ],
+        "farFace": [
+          4,
+          4
+        ],
+        "shimThickness": 12,
+        "clearance": 1,
+        "travel": 1,
+        "crush": 0,
+        "crushBudget": 1.2,
+        "compliant": true
+      }
+    ],
+    "boxes": [
+      {
+        "id": "B",
+        "name": "线装图录周转盒",
+        "book": "线装图录",
+        "cls": "rare",
+        "clsLabel": "怕压孤本·每面两层",
+        "n2": 10,
+        "n4": 2,
+        "pieces": 12,
+        "maxTravel": 4,
+        "maxCrush": 0,
+        "compliant": true
+      },
+      {
+        "id": "C",
+        "name": "函套样册周转盒",
+        "book": "函套样册",
+        "cls": "rare",
+        "clsLabel": "怕压孤本·每面两层",
+        "n2": 10,
+        "n4": 2,
+        "pieces": 12,
+        "maxTravel": 3,
+        "maxCrush": 0,
+        "compliant": true
+      }
+    ]
+  },
+  "workflowGuardrails": {
+    "lockBeforeRequisition": true,
+    "deductionIdempotencyKey": "deduct:3431bbe0-e278-4920-aac9-91f17c11e395",
+    "retryDoesNotRededuct": true,
+    "policyUpdateVoidsOldOrders": true
+  },
+  "caveat": "按平直、刚性盒壁估算，装箱前仍需现场试合；如现场试合偏差，以复核页更新参数后作废重算的新单为准。"
+}
